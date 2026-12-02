@@ -27,7 +27,7 @@ all: $(TARGET)
 $(TARGET): $(INTDIR) $(OBJS)
 	$(LD) $(OBJS) -o $(INTDIR)/output.elf $(LDFLAGS)
 	ls -lh $(INTDIR)/output.elf
-	$(CREATE_FSELF) -in=$(INTDIR)/output.elf -out=$(TARGET) --paid=0x3800000000000011
+		$(CREATE_FSELF) -in=$(INTDIR)/output.elf -out=$(TARGET) --lib=$(TARGET) --paid=0x3800000000000011
 	ls -lh $(TARGET)
 
 $(INTDIR)/%.o: %.c
