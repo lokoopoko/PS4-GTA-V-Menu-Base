@@ -141,11 +141,29 @@ extern "C" void _main(void) {
 	}
 }
 
-extern "C" int module_start(size_t argc, const void *args) {
-	// O hook na funcao do jogo (1.57) chamara _main() a cada frame
+extern "C" void _main(void) {
+	if (!init) {
+		resolveLibs();
+		menu = Menu(mainMenu);
+		init = true;
+	}
+
+	int newFrameCount = GAMEPLAY::GET_FRAME_COUNT();
+	if (newFrameCount > frameCount) {
+		frameCount = newFrameCount;
+
+		menu.monitorButtons();
+
+		selfLoops();
+		vehSpawnHandler();
+
+		if (menu.open) {
+			menu.run();
+		}
+	}
+}
+
+int main(void) {
 	return 0;
 }
 
-extern "C" int module_stop(size_t argc, const void *args) {
-	return 0;
-}
