@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    branches: [ main ]
+    branches: [ master, main ]
   workflow_dispatch:
 
 jobs:
@@ -15,21 +15,21 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld make wget unzip
+          sudo apt-get install -y clang lld make wget
 
       - name: Download OpenOrbis Toolchain
         run: |
-          wget https://github.com -O openorbis.zip
-          mkdir -p /opt/OpenOrbis
-          unzip openorbis.zip -d /opt/OpenOrbis
+          wget https://github.com -O openorbis.tar.gz
+          sudo mkdir -p /opt/openorbis
+          sudo tar xzf openorbis.tar.gz -C /opt/openorbis/
 
       - name: Build menu
         env:
-          OO_PS4_TOOLCHAIN: /opt/OpenOrbis
+          OO_PS4_TOOLCHAIN: /opt/openorbis/OpenOrbis/PS4Toolchain
         run: make
 
       - name: Upload PRX
         uses: actions/upload-artifact@v4
         with:
-          name: menu-prx
+          name: gtav-157-prx
           path: "*.prx"
