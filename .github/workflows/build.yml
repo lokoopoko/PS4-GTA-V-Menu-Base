@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-        branches: [ 5.05-1.27, master, main ]
+    branches: [ 5.05-1.27, master, main ]
   workflow_dispatch:
 
 jobs:
@@ -15,11 +15,12 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld make wget
+          sudo apt-get install -y clang lld make curl jq
 
       - name: Download OpenOrbis Toolchain
         run: |
-          wget https://github.com -O openorbis.tar.gz
+          URL=$(curl -s https://github.com | jq -r '.assets[] | select(.name | test("linux|llvm"; "i")) | .browser_download_url' | head -n 1)
+          curl -L "$URL" -o openorbis.tar.gz
           sudo mkdir -p /opt/openorbis
           sudo tar xzf openorbis.tar.gz -C /opt/openorbis/
 
