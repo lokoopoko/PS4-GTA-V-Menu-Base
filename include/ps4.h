@@ -16,6 +16,4 @@
 #define MAP_ANONYMOUS 0x1000
 #endif
 
-#define sys_mmap(addr, len, prot, flags, fd, offset) mmap(addr, len, prot, flags, fd, offset)
-#define sys_munmap(addr, len) munmap(addr, len)
 #define printfsocket(...)
