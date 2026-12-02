@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    branches: [ master, main ]
+        branches: [ 5.05-1.27, master, main ]
   workflow_dispatch:
 
 jobs:
