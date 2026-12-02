@@ -1,47 +1,40 @@
-LIBPS4	:=	$(PS4SDK)/libPS4
+TOOLCHAIN    := $(OO_PS4_TOOLCHAIN)
+PROJDIR      := $(shell pwd)
 
-TEXT	:=	0x926200000
-DATA	:=	0x926300000
+INTDIR       := $(PROJDIR)/build
+TARGET       := gtav_menu.prx
 
-CC		:=	gcc
-AS		:=	gcc
-OBJCOPY	:=	objcopy
-ODIR	:=	build
-SDIR	:=	source
-IDIRS	:=	-I$(LIBPS4)/include -I. -Iinclude
-LDIRS	:=	-L$(LIBPS4) -L. -Llib
-CFLAGS	:=	$(IDIRS) -O2 -std=c11 -fno-builtin -nostartfiles -nostdlib -Wall -masm=intel -march=btver2 -mtune=btver2 -m64 -mabi=sysv -mcmodel=large -DTEXT_ADDRESS=$(TEXT) -DDATA_ADDRESS=$(DATA)
-SFLAGS	:=	-nostartfiles -nostdlib -march=btver2 -mtune=btver2
-LFLAGS	:=	$(LDIRS) -Xlinker -T $(LIBPS4)/linker.x -Wl,--build-id=none -Ttext=$(TEXT) -Tdata=$(DATA)
-CFILES	:=	$(wildcard $(SDIR)/*.c)
-SFILES	:=	$(wildcard $(SDIR)/*.s)
-OBJS	:=	$(patsubst $(SDIR)/%.c, $(ODIR)/%.o, $(CFILES)) $(patsubst $(SDIR)/%.s, $(ODIR)/%.o, $(SFILES))
+LIBS         := -lc -lkernel -lc++ -lScePad -lSceLibcInternal
+CC           := clang
+CXX          := clang++
+LD           := ld.lld
+CREATE_FSELF := $(TOOLCHAIN)/bin/linux/create-fself
 
-LIBS	:=	-lPS4
+CFLAGS       := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -I$(PROJDIR)/include -I$(TOOLCHAIN)/include -I$(TOOLCHAIN)/include/c++/v1 -O2 -w
+CXXFLAGS     := $(CFLAGS) -std=c++17
+LDFLAGS      := -m elf_x86_64 -pie --script $(TOOLCHAIN)/link.x --eh-frame-hdr -L$(TOOLCHAIN)/lib $(LIBS) $(TOOLCHAIN)/lib/crtlib.o
 
-TARGET = $(shell basename $(CURDIR)).bin
+CFILES       := $(wildcard source/*.c) $(wildcard *.c)
+CXXFILES     := $(wildcard source/*.cpp) $(wildcard *.cpp)
 
-$(TARGET): makeGtaPayload requiredClean $(ODIR) $(OBJS)
-	$(CC) $(LIBPS4)/crt0.s $(ODIR)/*.o -o temp.t $(CFLAGS) $(LFLAGS) $(LIBS)
-	$(OBJCOPY) -O binary temp.t $(TARGET)
-	rm -f temp.t
+OBJS         := $(patsubst %.c, $(INTDIR)/%.o, $(notdir $(CFILES))) $(patsubst %.cpp, $(INTDIR)/%.o, $(notdir $(CXXFILES)))
 
-$(ODIR)/%.o: $(SDIR)/%.c
-	$(CC) -c -o $@ $< $(CFLAGS)
+VPATH        := $(PROJDIR):$(PROJDIR)/source
 
-$(ODIR)/%.o: $(SDIR)/%.s
-	$(AS) -c -o $@ $< $(SFLAGS)
+all: $(TARGET)
 
-$(ODIR):
-	@mkdir $@
+$(TARGET): $(INTDIR) $(OBJS)
+	$(LD) $(OBJS) -o $(INTDIR)/output.elf $(LDFLAGS)
+	$(CREATE_FSELF) -in=$(INTDIR)/output.elf --out=$(TARGET) --lib=$(TARGET)
 
-.PHONY: $(TARGET)
+$(INTDIR)/%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
-makeGtaPayload:
-	$(MAKE) -C gtaPayload $?
+$(INTDIR)/%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-requiredClean:
-	rm -f $(TARGET) $(ODIR)/embed.o
+$(INTDIR):
+	mkdir -p $(INTDIR)
 
 clean:
-	rm -f $(TARGET) $(ODIR)/*.o
+	rm -rf $(TARGET) $(INTDIR)
