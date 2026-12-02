@@ -13,7 +13,7 @@ CREATE_FSELF := $(TOOLCHAIN)/bin/linux/create-fself
 
 CFLAGS       := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -I$(MENUDIR)/include -I$(PROJDIR)/include -I$(TOOLCHAIN)/include -I$(TOOLCHAIN)/include/c++/v1 -O2 -w
 CXXFLAGS     := $(CFLAGS) -std=c++17
-LDFLAGS      := -m elf_x86_64 -shared --script $(TOOLCHAIN)/link.x --eh-frame-hdr -L$(TOOLCHAIN)/lib $(LIBS)
+LDFLAGS      := -m elf_x86_64 -pie --script $(TOOLCHAIN)/link.x --eh-frame-hdr -L$(TOOLCHAIN)/lib $(LIBS) $(TOOLCHAIN)/lib/crtlib.o
 
 CFILES       := $(wildcard $(MENUDIR)/source/*.c)
 CXXFILES     := $(wildcard $(MENUDIR)/source/*.cpp)
@@ -26,7 +26,7 @@ all: $(TARGET)
 
 $(TARGET): $(INTDIR) $(OBJS)
 	$(LD) $(OBJS) -o $(INTDIR)/output.elf $(LDFLAGS)
-	$(CREATE_FSELF) -in $(INTDIR)/output.elf -out $(TARGET) --lib=$(TARGET) --paid=0x3800000000000011 --ptype=fake
+	$(CREATE_FSELF) -in=$(INTDIR)/output.elf -out=$(TARGET) --lib=$(TARGET) --paid=0x3800000000000011
 	ls -lh $(TARGET)
 
 $(INTDIR)/%.o: %.c
