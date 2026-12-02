@@ -162,12 +162,8 @@ void* initThread(void* arg) {
 	return nullptr;
 }
 
-extern "C" int module_start(size_t argc, const void *args) {
+int main(void) {
 	OrbisPthread thread;
 	scePthreadCreate(&thread, NULL, initThread, NULL, "GTAV_Init_Thread");
-	return 0;
-}
-
-extern "C" int module_stop(size_t argc, const void *args) {
 	return 0;
 }
