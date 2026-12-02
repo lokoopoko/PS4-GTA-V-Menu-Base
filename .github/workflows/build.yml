@@ -19,7 +19,10 @@ jobs:
 
       - name: Download OpenOrbis Toolchain
         run: |
-          URL=$(curl -s https://github.com | jq -r '.assets[] | select(.name | test("linux|llvm"; "i")) | .browser_download_url' | head -n 1)
+          API_BASE="://github.com"
+          REPO_PATH="repos/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/latest"
+          URL=$(curl -s "https://${API_BASE}/${REPO_PATH}" | jq -r '.assets[] | select(.name | test("linux|llvm"; "i")) | .browser_download_url' | head -n 1)
+          echo "Downloading: $URL"
           curl -L "$URL" -o openorbis.tar.gz
           sudo mkdir -p /opt/openorbis
           sudo tar xzf openorbis.tar.gz -C /opt/openorbis/
