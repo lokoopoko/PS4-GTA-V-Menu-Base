@@ -141,29 +141,10 @@ extern "C" void _main(void) {
 	}
 }
 
-extern "C" void _main(void) {
-	if (!init) {
-		resolveLibs();
-		menu = Menu(mainMenu);
-		init = true;
-	}
-
-	int newFrameCount = GAMEPLAY::GET_FRAME_COUNT();
-	if (newFrameCount > frameCount) {
-		frameCount = newFrameCount;
-
-		menu.monitorButtons();
-
-		selfLoops();
-		vehSpawnHandler();
-
-		if (menu.open) {
-			menu.run();
-		}
-	}
+int main(void) {
+	return 0;
 }
 
-int main(void) {
 	return 0;
 }
 
