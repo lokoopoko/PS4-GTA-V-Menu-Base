@@ -117,8 +117,6 @@ void mainMenu() {
 	menu.option("Self Options").submenu(selfOptions);
 	menu.option("Vehicle Spawner").submenu(vehicleSpawner);
 	menu.option("Settings").tip("Customize the menu").submenu(menuSettings);
-}
-
 extern "C" void _main(void) {
 	if (!init) {
 		resolveLibs();
@@ -142,12 +140,5 @@ extern "C" void _main(void) {
 }
 
 int main(void) {
-	int main(void) {
 	return 0;
 }
-return 0;
-}
-
-	return 0;
-}
-
