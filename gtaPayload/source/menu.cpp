@@ -234,7 +234,7 @@ void Menu::run() {
 			addInstruction(Scaleform_Button_Dpad_Left_Right, "Scroll");
 		}
 		addInstruction(Scaleform_Button_Dpad_Up_Down, "Scroll");
-		addInstruction(Scaleform_Button_Circle, (currentMenu == mainMenu) ? "Close" : "Back");
+		addInstruction(Scaleform_Button_Circle, (char*)((currentMenu == mainMenu) ? "Close" : "Back"));
 		finishInstructions();
 	}
 
