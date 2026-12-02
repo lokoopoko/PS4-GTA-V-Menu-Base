@@ -24,7 +24,7 @@ jobs:
           gh release download -R OpenOrbis/OpenOrbis-PS4-Toolchain -p "*llvm*" -p "*linux*" -O openorbis.tar.gz
           sudo mkdir -p /opt/openorbis
           sudo tar xzf openorbis.tar.gz -C /opt/openorbis/
-          git clone --depth 1 https://github.com /opt/goldhen-sdk
+          sudo gh repo clone GoldHEN/GoldHEN_Plugins_SDK /opt/goldhen-sdk -- --depth 1
 
       - name: Build menu
         env:
