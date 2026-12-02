@@ -141,7 +141,33 @@ extern "C" void _main(void) {
 	}
 }
 
-int main(void) {
-	initInvoker157();
+void* initThread(void* arg) {
+	sceKernelSleep(10);
+
+	OrbisNotificationRequest req;
+	memset(&req, 0, sizeof(req));
+	req.type = OrbisNotificationRequestType::NotificationRequest;
+	req.useIconImageUri = 1;
+	req.targetId = -1;
+	strcpy(req.iconUri, "cxml://psnotification/tex_icon_system");
+
+	if (initInvoker157()) {
+		strncpy(req.message, "GTA V 1.57 Menu Ativado! Pressione R1 + X", sizeof(req.message) - 1);
+	}
+	else {
+		strncpy(req.message, "Plugin carregado! Ajustando hook 1.57...", sizeof(req.message) - 1);
+	}
+	sceKernelSendNotificationRequest(0, &req, sizeof(req), 0);
+
+	return nullptr;
+}
+
+extern "C" int module_start(size_t argc, const void *args) {
+	OrbisPthread thread;
+	scePthreadCreate(&thread, NULL, initThread, NULL, "GTAV_Init_Thread");
+	return 0;
+}
+
+extern "C" int module_stop(size_t argc, const void *args) {
 	return 0;
 }
