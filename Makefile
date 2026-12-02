@@ -13,12 +13,13 @@ CREATE_FSELF := $(TOOLCHAIN)/bin/linux/create-fself
 
 CFLAGS       := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -I$(MENUDIR)/include -I$(PROJDIR)/include -I$(TOOLCHAIN)/include -I$(TOOLCHAIN)/include/c++/v1 -O2 -w
 CXXFLAGS     := $(CFLAGS) -std=c++17
-LDFLAGS      := -m elf_x86_64 -shared --script $(TOOLCHAIN)/link.x --eh-frame-hdr -L$(TOOLCHAIN)/lib $(LIBS) $(TOOLCHAIN)/lib/crtlib.o
+LDFLAGS      := -m elf_x86_64 -shared --export-dynamic -e module_start --script $(TOOLCHAIN)/link.x --eh-frame-hdr -L$(TOOLCHAIN)/lib $(LIBS)
 
+SFILES       := $(wildcard $(MENUDIR)/source/*.s)
 CFILES       := $(wildcard $(MENUDIR)/source/*.c)
 CXXFILES     := $(wildcard $(MENUDIR)/source/*.cpp)
 
-OBJS         := $(patsubst %.c, $(INTDIR)/%.o, $(notdir $(CFILES))) $(patsubst %.cpp, $(INTDIR)/%.o, $(notdir $(CXXFILES)))
+OBJS         := $(patsubst %.s, $(INTDIR)/%.o, $(notdir $(SFILES))) $(patsubst %.c, $(INTDIR)/%.o, $(notdir $(CFILES))) $(patsubst %.cpp, $(INTDIR)/%.o, $(notdir $(CXXFILES)))
 
 VPATH        := $(MENUDIR)/source
 
@@ -26,8 +27,12 @@ all: $(TARGET)
 
 $(TARGET): $(INTDIR) $(OBJS)
 	$(LD) $(OBJS) -o $(INTDIR)/output.elf $(LDFLAGS)
+	ls -lh $(INTDIR)/output.elf
 	$(CREATE_FSELF) -in=$(INTDIR)/output.elf --lib=$(TARGET) --paid=0x3800000000000011
 	ls -lh $(TARGET)
+
+$(INTDIR)/%.o: %.s
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(INTDIR)/%.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
