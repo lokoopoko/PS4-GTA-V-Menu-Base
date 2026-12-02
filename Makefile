@@ -1,8 +1,9 @@
 TOOLCHAIN    := $(OO_PS4_TOOLCHAIN)
 PROJDIR      := $(shell pwd)
+MENUDIR      := $(PROJDIR)/gtaPayload
 
 INTDIR       := $(PROJDIR)/build
-TARGET       := gtav_menu.prx
+TARGET       := gtav_menu_157.prx
 
 LIBS         := -lc -lkernel -lc++ -lScePad -lSceLibcInternal
 CC           := clang
@@ -10,16 +11,16 @@ CXX          := clang++
 LD           := ld.lld
 CREATE_FSELF := $(TOOLCHAIN)/bin/linux/create-fself
 
-CFLAGS       := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -I$(PROJDIR)/include -I$(TOOLCHAIN)/include -I$(TOOLCHAIN)/include/c++/v1 -O2 -w
+CFLAGS       := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -I$(MENUDIR)/include -I$(PROJDIR)/include -I$(TOOLCHAIN)/include -I$(TOOLCHAIN)/include/c++/v1 -O2 -w
 CXXFLAGS     := $(CFLAGS) -std=c++17
 LDFLAGS      := -m elf_x86_64 -pie --script $(TOOLCHAIN)/link.x --eh-frame-hdr -L$(TOOLCHAIN)/lib $(LIBS) $(TOOLCHAIN)/lib/crtlib.o
 
-CFILES       := $(wildcard source/*.c) $(wildcard *.c)
-CXXFILES     := $(wildcard source/*.cpp) $(wildcard *.cpp)
+CFILES       := $(wildcard $(MENUDIR)/source/*.c)
+CXXFILES     := $(wildcard $(MENUDIR)/source/*.cpp)
 
 OBJS         := $(patsubst %.c, $(INTDIR)/%.o, $(notdir $(CFILES))) $(patsubst %.cpp, $(INTDIR)/%.o, $(notdir $(CXXFILES)))
 
-VPATH        := $(PROJDIR):$(PROJDIR)/source
+VPATH        := $(MENUDIR)/source
 
 all: $(TARGET)
 
