@@ -15,15 +15,13 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld make curl jq
+          sudo apt-get install -y clang lld make
 
       - name: Download OpenOrbis Toolchain
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          API_BASE="://github.com"
-          REPO_PATH="repos/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/latest"
-          URL=$(curl -s "https://${API_BASE}/${REPO_PATH}" | jq -r '.assets[] | select(.name | test("linux|llvm"; "i")) | .browser_download_url' | head -n 1)
-          echo "Downloading: $URL"
-          curl -L "$URL" -o openorbis.tar.gz
+          gh release download -R OpenOrbis/OpenOrbis-PS4-Toolchain -p "*llvm*" -p "*linux*" -O openorbis.tar.gz
           sudo mkdir -p /opt/openorbis
           sudo tar xzf openorbis.tar.gz -C /opt/openorbis/
 
