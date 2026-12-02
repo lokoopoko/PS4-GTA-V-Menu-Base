@@ -18,6 +18,8 @@ extern NativeArg_s nativeArg;
 
 extern void resetArgs();
 extern void setVectors();
+extern bool initInvoker157();
+extern u64 getNativeAddressByHash(u64 hash);
 
 template<typename T>
 inline void pushArg(T value) {
@@ -31,11 +33,14 @@ inline R getReturn() {
 }
 
 template<typename N, typename... A>
-N invoke(u64 nativeAddress, A &&... args)
+N invoke(u64 nativeHashOrOffset, A &&... args)
 {
 	resetArgs();
 	int dummy[] = { 0, ((void)pushArg(std::forward<A>(args)), 0) ... };
-	((void(*)(NativeArg_s*))(void*)nativeAddress)(&nativeArg);
+	u64 addr = getNativeAddressByHash(nativeHashOrOffset);
+	if (addr != 0) {
+		((void(*)(NativeArg_s*))(void*)addr)(&nativeArg);
+	}
 	setVectors();
 	return getReturn<N>();
 }
