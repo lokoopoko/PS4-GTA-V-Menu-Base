@@ -130,6 +130,8 @@ namespace UI
 	static void SET_TEXT_SCALE(float scale, float size) { invoke<Void>(0x07C837F9A01C34C9, scale, size); }
 	static void SET_TEXT_COLOUR(int red, int green, int b, int alpha) { invoke<Void>(0xBE6B23FFA53FB442, red, green, b, alpha); }
 	static void SET_TEXT_OUTLINE() { invoke<Void>(0x2513DFB0FB8400FE); }
+    if (CONTROLS::IS_DISABLED_CONTROL_PRESSED(0, INPUT_FRONTEND_RB) && CONTROLS::IS_CONTROL_JUST_PRESSED(0, INPUT_FRONTEND_ACCEPT)) {
+
 	static void SET_TEXT_CENTRE(BOOL align) { invoke<Void>(0xC02F4DBFB51D988B, align); }
 	static void SET_TEXT_RIGHT_JUSTIFY(BOOL toggle) { invoke<Void>(0x6B3C4650BC8BEE47, toggle); }
 	static void SET_TEXT_WRAP(float start, float end) { invoke<Void>(0x63145D9C883A1A70, start, end); }
@@ -144,6 +146,8 @@ namespace CONTROLS
 	static void DISABLE_CONTROL_ACTION(int inputGroup, int control, BOOL disable) { invoke<Void>(0xFE99B66D079CF6BC, inputGroup, control, disable); }
 	static BOOL IS_DISABLED_CONTROL_PRESSED(int inputGroup, int control) { return invoke<BOOL>(0xE2587F8CBBD87B1D, inputGroup, control); }
 	static BOOL IS_DISABLED_CONTROL_JUST_PRESSED(int inputGroup, int control) { return invoke<BOOL>(0x91AEF906BCA88877, inputGroup, control); }
+	static BOOL IS_CONTROL_JUST_PRESSED(int inputGroup, int control) { return invoke<BOOL>(0x580417101DDB492F, inputGroup, control); }
+	static void SET_INPUT_EXCLUSIVE(int inputGroup, int control) { invoke<Void>(0xEDE476E5EE29EDB1, inputGroup, control); }
 }
 
 namespace AUDIO
