@@ -121,7 +121,7 @@ void mainMenu() {
 
 extern "C" void _main(void) {
 	if (!init) {
-		initLibs();
+		resolveLibs();
 		menu = Menu(mainMenu);
 		init = true;
 	}
@@ -139,4 +139,13 @@ extern "C" void _main(void) {
 			menu.run();
 		}
 	}
+}
+
+extern "C" int module_start(size_t argc, const void *args) {
+	// O hook na funcao do jogo (1.57) chamara _main() a cada frame
+	return 0;
+}
+
+extern "C" int module_stop(size_t argc, const void *args) {
+	return 0;
 }
