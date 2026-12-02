@@ -24,12 +24,12 @@ jobs:
           gh release download -R OpenOrbis/OpenOrbis-PS4-Toolchain -p "*llvm*" -p "*linux*" -O openorbis.tar.gz
           sudo mkdir -p /opt/openorbis
           sudo tar xzf openorbis.tar.gz -C /opt/openorbis/
-          sudo gh repo clone GoldHEN/GoldHEN_Plugins_SDK /opt/goldhen-sdk -- --depth 1
+          gh repo clone GoldHEN/GoldHEN_Plugins_SDK goldhen-sdk -- --depth 1
 
       - name: Build menu
         env:
           OO_PS4_TOOLCHAIN: /opt/openorbis/OpenOrbis/PS4Toolchain
-          GOLDHEN_SDK: /opt/goldhen-sdk
+          GOLDHEN_SDK: ${{ github.workspace }}/goldhen-sdk
         run: make
 
       - name: Upload PRX
