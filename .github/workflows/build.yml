@@ -15,19 +15,21 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld make
+          sudo apt-get install -y clang lld make git
 
-      - name: Download OpenOrbis Toolchain
+      - name: Download OpenOrbis & GoldHEN Plugins SDK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download -R OpenOrbis/OpenOrbis-PS4-Toolchain -p "*llvm*" -p "*linux*" -O openorbis.tar.gz
           sudo mkdir -p /opt/openorbis
           sudo tar xzf openorbis.tar.gz -C /opt/openorbis/
+          git clone --depth 1 https://github.com /opt/goldhen-sdk
 
       - name: Build menu
         env:
           OO_PS4_TOOLCHAIN: /opt/openorbis/OpenOrbis/PS4Toolchain
+          GOLDHEN_SDK: /opt/goldhen-sdk
         run: make
 
       - name: Upload PRX
