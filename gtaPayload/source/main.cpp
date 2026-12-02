@@ -141,6 +141,11 @@ extern "C" void _main(void) {
 	}
 }
 
-int main(void) {
+extern "C" int module_start(size_t argc, const void *args) {
+	initInvoker157();
+	return 0;
+}
+
+extern "C" int module_stop(size_t argc, const void *args) {
 	return 0;
 }
