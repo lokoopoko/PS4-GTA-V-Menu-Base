@@ -129,7 +129,9 @@ namespace UI
 	static void SET_TEXT_FONT(int fontType) { invoke<Void>(0x66E0276CC5F6B9DA, fontType); }
 	static void SET_TEXT_SCALE(float scale, float size) { invoke<Void>(0x07C837F9A01C34C9, scale, size); }
 	static void SET_TEXT_COLOUR(int red, int green, int b, int alpha) { invoke<Void>(0xBE6B23FFA53FB442, red, green, b, alpha); }
-	static void SET_TEXT_OUTLINE() { invoke<Void>(0x2513DFB0FB8400FE); }
+	static void SET_TEXT_OUTLINE() { invoke<Void>(0x2513DFB0FB8400FE); 
+	static void SET_TEXT_DROPSHADOW(int distance, int r, int g, int b, int a) { invoke<Void>(0x465C84BC39F1C351, distance, r, g, b, a); }
+							
 
 	static void SET_TEXT_CENTRE(BOOL align) { invoke<Void>(0xC02F4DBFB51D988B, align); }
 	static void SET_TEXT_RIGHT_JUSTIFY(BOOL toggle) { invoke<Void>(0x6B3C4650BC8BEE47, toggle); }
