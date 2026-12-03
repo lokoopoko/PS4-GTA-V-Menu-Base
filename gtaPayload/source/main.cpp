@@ -458,10 +458,10 @@ void* initThread(void* arg) {
 	sceKernelSleep(8);
 
 	if (initInvoker157()) {
-		Notify(TEX_ICON_SYSTEM, "GTA V 1.57 Menu Ativado!\nPressione R1 + X");
+		Notify("cxml://psnotification/tex_icon_system", "GTA V 1.57 Menu Ativado!\nPressione R1 + X");
 	}
 	else {
-		Notify(TEX_ICON_SYSTEM, "Plugin Carregado!\nHook 1.57 pendente");
+		Notify("cxml://psnotification/tex_icon_system", "Plugin Carregado!\nHook 1.57 pendente");
 	}
 
 	return nullptr;
@@ -470,24 +470,5 @@ void* initThread(void* arg) {
 int main(void) {
 	OrbisPthread thread;
 	scePthreadCreate(&thread, NULL, initThread, NULL, "GTAV_Init_Thread");
-	return 0;
-}
-
-	return nullptr;
-}
-
-int main(void) {
-	OrbisPthread thread;
-	scePthreadCreate(&thread, NULL, initThread, NULL, "GTAV_Init_Thread");
-	return 0;
-}
-
-extern "C" int module_start(size_t argc, const void *args) {
-	OrbisPthread thread;
-	scePthreadCreate(&thread, NULL, initThread, NULL, "GTAV_Init_Thread");
-	return 0;
-}
-
-extern "C" int module_stop(size_t argc, const void *args) {
 	return 0;
 }
