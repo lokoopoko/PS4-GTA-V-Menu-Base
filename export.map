@@ -1,0 +1,9 @@
+{
+  global:
+    plugin_load;
+    plugin_unload;
+    module_start;
+    module_stop;
+  local:
+    *;
+};
