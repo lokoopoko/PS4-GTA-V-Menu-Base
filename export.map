@@ -4,6 +4,10 @@
     plugin_unload;
     module_start;
     module_stop;
+    g_pluginName;
+    g_pluginDesc;
+    g_pluginAuth;
+    g_pluginVersion;
   local:
     *;
 };
