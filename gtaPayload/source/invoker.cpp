@@ -50,21 +50,21 @@ struct NativeReg157 {
 
 NativeReg157** registrationTable157 = nullptr;
 
-void* getNativeAddressByHash(u64 hash) {
-	if (!registrationTable157) return nullptr;
+u64 getNativeAddressByHash(u64 hash) {
+	if (!registrationTable157) return 0;
 	NativeReg157* table = registrationTable157[hash & 0xFF];
 	for (; table; table = table->nextRegistration) {
 		for (uint32_t i = 0; i < table->numEntries; i++) {
 			if (hash == table->hashes[i]) {
-				return table->handlers[i];
+				return (u64)table->handlers[i];
 			}
 		}
 	}
-	return nullptr;
+	return 0;
 }
 
 void nativeCall(u64 hash) {
-	void* handler = getNativeAddressByHash(hash);
+	u64 handler = getNativeAddressByHash(hash);
 	if (handler) {
 		((void(*)(NativeArg_s*))handler)(&nativeArg);
 		setVectors();
