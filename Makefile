@@ -14,7 +14,7 @@ CREATE_FSELF := $(TOOLCHAIN)/bin/linux/create-fself
 
 CFLAGS       := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -I$(MENUDIR)/include -I$(PROJDIR)/include -I$(GHSDK)/include -I$(TOOLCHAIN)/include -I$(TOOLCHAIN)/include/c++/v1 -O2 -w
 CXXFLAGS     := $(CFLAGS) -std=c++17
-LDFLAGS      := -m elf_x86_64 -pie --script $(TOOLCHAIN)/link.x --eh-frame-hdr -L$(GHSDK) -L$(TOOLCHAIN)/lib $(LIBS)
+LDFLAGS      := -m elf_x86_64 -pie -e module_start --script $(TOOLCHAIN)/link.x --eh-frame-hdr -L$(GHSDK) -L$(TOOLCHAIN)/lib $(LIBS) $(wildcard $(GHSDK)/build/*.o) $(wildcard $(GHSDK)/lib/*.o) $(TOOLCHAIN)/lib/crtlib.o -z muldefs
 
 CFILES       := $(wildcard $(MENUDIR)/source/*.c) $(wildcard $(GHSDK)/source/*.c)
 CXXFILES     := $(wildcard $(MENUDIR)/source/*.cpp)
