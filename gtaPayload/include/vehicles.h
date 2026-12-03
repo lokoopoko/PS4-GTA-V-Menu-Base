@@ -100,12 +100,26 @@ static const VehInfo vehOffRoad[] = {
 	{"Rancher XL", "rancherxl"}, {"RC Bandito", "rcbandito"}, {"Rebel", "rebel2"}, {"Riata", "riata"},
 	{"Sandking XL", "sandking"}, {"Sandking SWB", "sandking2"}, {"Sasquatch", "monster3"}, {"Technical", "technical"},
 	{"Technical Aqua", "technical2"}, {"Technical Custom", "technical3"}, {"Trophy Truck", "trophytruck"},
-	{"Vagrant", "vagrant"}, {"Winky", "winky"}, {"Yosemite Rancher", "yosemite3"}, {"Zhaba", "zhaba"};
+	{"Vagrant", "vagrant"}, {"Winky", "winky"}, {"Yosemite Rancher", "yosemite3"}, {"Zhaba", "zhaba"}
+};
+
+static const VehInfo vehPlanesHelis[] = {
+	{"Akula", "akula"}, {"Alkonost", "alkonost"}, {"Alpha-Z1", "alphaz1"}, {"Annihilator", "annihilator"},
+	{"Annihilator Stealth", "annihilator2"}, {"Avenger", "avenger"}, {"B-11 Strikeforce", "strikeforce"},
+	{"Besra", "besra"}, {"Blimp", "blimp"}, {"Atomic Blimp", "blimp2"}, {"Buzzard Attack", "buzzard"},
+	{"Cargobob", "cargobob"}, {"Cuban 800", "cuban800"}, {"Dodo", "dodo"}, {"Duster", "duster"},
+	{"Frogger", "frogger"}, {"Havok", "havok"}, {"Howard NX-25", "howard"}, {"Hunter", "hunter"},
+	{"Hydra", "hydra"}, {"Luxor", "luxor"}, {"Luxor Deluxe", "luxor2"}, {"Mallard", "stunt"},
+	{"Mammatus", "mammatus"}, {"Maverick", "maverick"}, {"Mogul", "mogul"}, {"Molotok", "molotok"},
+	{"Nimbus", "nimbus"}, {"Nokota", "nokota"}, {"Pyro", "pyro"}, {"RM-10 Bombushka", "bombushka"},
+	{"Rogue", "rogue"}, {"Savage", "savage"}, {"Seabreeze", "seabreeze"}, {"Seasparrow", "seasparrow"},
+	{"Shamal", "shamal"}, {"Skylift", "skylift"}, {"Sparrow", "seasparrow2"}, {"Starling", "starling"},
 	{"SuperVolito", "supervolito"}, {"SuperVolito Carbon", "supervolito2"}, {"Swift", "swift"},
 	{"Swift Deluxe", "swift2"}, {"Titan", "titan"}, {"Tula", "tula"}, {"Ultralight", "microlight"},
 	{"Valkyrie", "valkyrie"}, {"Velum", "velum2"}, {"Vestra", "vestra"}, {"Volatol", "volatol"},
 	{"P-996 LAZER", "lazer"}
 };
+
 
 static const VehInfo vehMilitaryEmergency[] = {
 	{"APC", "apc"}, {"Barracks", "barracks"}, {"Barrage", "barrage"}, {"Chernobog", "chernobog"},
