@@ -467,12 +467,12 @@ void* initThread(void* arg) {
 	return nullptr;
 }
 
-extern "C" s32 attr_module_hidden module_start(s64 argc, const void *args) {
+extern "C" int module_start(size_t argc, const void *args) {
 	OrbisPthread thread;
 	scePthreadCreate(&thread, NULL, initThread, NULL, "GTAV_Init_Thread");
 	return 0;
 }
 
-extern "C" s32 attr_module_hidden module_stop(s64 argc, const void *args) {
+extern "C" int module_stop(size_t argc, const void *args) {
 	return 0;
 }
