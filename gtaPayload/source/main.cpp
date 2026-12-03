@@ -456,18 +456,28 @@ extern "C" void _main(void) {
 void* initThread(void* arg) {
 	sceKernelSleep(8);
 
+	int sysUtil = sceKernelLoadStartModule("/system/common/lib/libSceSysUtil.sprx", 0, NULL, 0, NULL, NULL);
+	int (*sendNotif)(int, const char*) = nullptr;
+	if (sysUtil >= 0) {
+		sceKernelDlsym(sysUtil, "sceSysUtilSendSystemNotificationWithText", (void**)&sendNotif);
+	}
+
 	if (initInvoker157()) {
-		Notify("cxml://psnotification/tex_icon_system", "GTA V 1.57 Menu Ativado!\nPressione R1 + X");
+		if (sendNotif) sendNotif(222, "GTA V 1.57 Menu Ativado!\nPressione R1 + X");
 	}
 	else {
-		Notify("cxml://psnotification/tex_icon_system", "Plugin Carregado!\nHook 1.57 pendente");
+		if (sendNotif) sendNotif(222, "Plugin Carregado!\nHook 1.57 pendente");
 	}
 
 	return nullptr;
 }
 
-int main(void) {
+extern "C" __attribute__((visibility("default"))) int plugin_load(int argc, const char* argv[]) {
 	OrbisPthread thread;
 	scePthreadCreate(&thread, NULL, initThread, NULL, "GTAV_Init_Thread");
+	return 0;
+}
+
+extern "C" __attribute__((visibility("default"))) int plugin_unload(int argc, const char* argv[]) {
 	return 0;
 }
