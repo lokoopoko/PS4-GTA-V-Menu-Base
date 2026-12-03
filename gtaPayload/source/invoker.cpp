@@ -21,42 +21,38 @@ struct ModuleInfo {
 	uint8_t fingerprint[20];
 };
 
-NativeRegistration** registrationTable = nullptr;
-uintptr_t tickHookAddr = 0;
-
-struct NativeArg {
-	uint64_t* returnValue;
-	uint32_t argCount;
-	uint64_t* argValues;
-	uint32_t vectorCount;
-	Vector3* vectorSpace[4];
-	Vector4 tempVectors[4];
-};
-
-NativeArg nativeArg;
-uint64_t args[32];
-uint64_t retVal[3];
+NativeArg_s nativeArg;
+u64 args[32];
 
 void resetArgs() {
 	nativeArg.argCount = 0;
 	nativeArg.vectorCount = 0;
 	nativeArg.argValues = args;
-	nativeArg.returnValue = retVal;
+	nativeArg.returnValue = args;
 }
 
 void setVectors() {
 	while (nativeArg.vectorCount) {
 		nativeArg.vectorCount--;
-		Vector3* vec = nativeArg.vectorSpace[nativeArg.vectorCount];
+		Vector3* vec = nativeArg.argVectors[nativeArg.vectorCount];
 		vec->x = nativeArg.tempVectors[nativeArg.vectorCount].x;
 		vec->y = nativeArg.tempVectors[nativeArg.vectorCount].y;
 		vec->z = nativeArg.tempVectors[nativeArg.vectorCount].z;
 	}
 }
 
-void* getNativeHandler(uint64_t hash) {
-	if (!registrationTable) return nullptr;
-	NativeRegistration* table = registrationTable[hash & 0xFF];
+struct NativeReg157 {
+	NativeReg157* nextRegistration;
+	void* handlers[7];
+	uint32_t numEntries;
+	uint64_t hashes[7];
+};
+
+NativeReg157** registrationTable157 = nullptr;
+
+void* getNativeHandler157(u64 hash) {
+	if (!registrationTable157) return nullptr;
+	NativeReg157* table = registrationTable157[hash & 0xFF];
 	for (; table; table = table->nextRegistration) {
 		for (uint32_t i = 0; i < table->numEntries; i++) {
 			if (hash == table->hashes[i]) {
@@ -67,10 +63,10 @@ void* getNativeHandler(uint64_t hash) {
 	return nullptr;
 }
 
-void nativeCall(uint64_t hash) {
-	void* handler = getNativeHandler(hash);
+void nativeCall(u64 hash) {
+	void* handler = getNativeHandler157(hash);
 	if (handler) {
-		((void(*)(NativeArg*))handler)(&nativeArg);
+		((void(*)(NativeArg_s*))handler)(&nativeArg);
 		setVectors();
 	}
 }
@@ -90,18 +86,6 @@ uintptr_t findPatternSafe(uintptr_t start, size_t length, const uint8_t* pattern
 		if (found) return start + i;
 	}
 	return 0;
-}
-
-extern "C" void _main(void);
-
-uint8_t originalBytes[16];
-void (*originalTick)(void) = nullptr;
-
-void hookedTick() {
-	if (originalTick) {
-		originalTick();
-	}
-	_main();
 }
 
 bool initInvoker157() {
@@ -125,8 +109,8 @@ bool initInvoker157() {
 
 	if (regAddr) {
 		int32_t relOffset = *(int32_t*)(regAddr + 3);
-		registrationTable = (NativeRegistration**)(regAddr + 7 + relOffset);
-		printf("[GTAV-157] NativeTable encontrada em: 0x%lx\n", (uintptr_t)registrationTable);
+		registrationTable157 = (NativeReg157**)(regAddr + 7 + relOffset);
+		printf("[GTAV-157] NativeTable encontrada em: 0x%lx\n", (uintptr_t)registrationTable157);
 	}
 	else {
 		printf("[GTAV-157] NativeTable nao encontrada.\n");
