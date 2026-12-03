@@ -271,3 +271,214 @@ void applyNeonRGB() {
 }
 
 void applySmokeRGB() {
+	Vehicle veh = getCurrentVehicle();
+	if (veh) {
+		VEHICLE::SET_VEHICLE_MOD_KIT(veh, 0);
+		VEHICLE::TOGGLE_VEHICLE_MOD(veh, 20, true);
+		VEHICLE::SET_VEHICLE_TYRE_SMOKE_COLOR(veh, vehSmokeRGB.r, vehSmokeRGB.g, vehSmokeRGB.b);
+	}
+}
+
+void applyBennysWheels(int wheelType) {
+	Vehicle veh = getCurrentVehicle();
+	if (veh) {
+		VEHICLE::SET_VEHICLE_MOD_KIT(veh, 0);
+		VEHICLE::SET_VEHICLE_WHEEL_TYPE(veh, wheelType);
+		VEHICLE::SET_VEHICLE_MOD(veh, 23, bennysWheelIndex, false);
+		VEHICLE::SET_VEHICLE_MOD(veh, 24, bennysWheelIndex, false);
+	}
+}
+
+void applyF1Wheels() {
+	Vehicle veh = getCurrentVehicle();
+	if (veh) {
+		VEHICLE::SET_VEHICLE_MOD_KIT(veh, 0);
+		VEHICLE::SET_VEHICLE_WHEEL_TYPE(veh, 10);
+		VEHICLE::SET_VEHICLE_MOD(veh, 23, f1WheelIndex, false);
+		VEHICLE::SET_VEHICLE_MOD(veh, 24, f1WheelIndex, false);
+	}
+}
+
+void prepareGarageSave() {
+	Vehicle veh = getCurrentVehicle();
+	if (veh) {
+		ENTITY::SET_ENTITY_AS_MISSION_ENTITY(veh, true, true);
+		VEHICLE::SET_VEHICLE_IS_STOLEN(veh, false);
+		VEHICLE::SET_VEHICLE_HAS_BEEN_OWNED_BY_PLAYER(veh, true);
+		DECORATOR::DECOR_SET_INT(veh, "MPBitset", 0);
+		DECORATOR::DECOR_REMOVE(veh, "Player_Vehicle");
+		menu.drawFeedNotification("Veiculo liberado! Entre na garagem cheia e substitua um carro.", "Garagem");
+	}
+}
+
+void vehicleModsMenu() {
+	menu.banner("Vehicle Mods (LSC)");
+	menu.option("Max Upgrade (LSC Full)").call(maxUpgradeVehicle);
+	menu.option("Repair & Wash").call(repairVehicle);
+	menu.option("Pintura Primaria RGB").editColor(&vehPrimaryRGB, false, applyPrimaryRGB);
+	menu.option("Pintura Secundaria RGB").editColor(&vehSecondaryRGB, false, applySecondaryRGB);
+	menu.option("Neon RGB").editColor(&vehNeonRGB, false, applyNeonRGB);
+	menu.option("Fumaca Pneu RGB").editColor(&vehSmokeRGB, false, applySmokeRGB);
+	menu.option("Modelo Roda Benny's").scroller(&bennysWheelIndex, 0, 215, true, true);
+	menu.option("Aplicar Benny's Originals").call(applyBennysWheels, 8);
+	menu.option("Aplicar Benny's Bespoke").call(applyBennysWheels, 9);
+	menu.option("Modelo Roda F1").scroller(&f1WheelIndex, 0, 25, false, true);
+	menu.option("Aplicar Rodas F1 (Open Wheel)").call(applyF1Wheels);
+	menu.option("Liberar para Salvar na Garagem").call(prepareGarageSave);
+}
+
+void vehSpawnKeyboardHandler(char* text) {
+	Hash vehHash = GAMEPLAY::GET_HASH_KEY(text);
+	if (STREAMING::IS_MODEL_A_VEHICLE(vehHash)) menu.vehicleToSpawn = vehHash;
+	else menu.drawFeedNotification("Invalid vehicle model", "Error");
+}
+
+void vehSpawnHandler() {
+	if (menu.vehicleToSpawn) {
+		if (STREAMING::HAS_MODEL_LOADED(menu.vehicleToSpawn)) {
+			Ped playerPed = PLAYER::PLAYER_PED_ID();
+			Vector3 myCoords = ENTITY::GET_ENTITY_COORDS(playerPed, false);
+			Vehicle newVehicle = VEHICLE::CREATE_VEHICLE(menu.vehicleToSpawn, myCoords.x, myCoords.y, myCoords.z, ENTITY::GET_ENTITY_HEADING(playerPed), true, false);
+
+			if (ENTITY::DOES_ENTITY_EXIST(newVehicle)) {
+				float currentSpeed = 0;
+				if (PED::IS_PED_IN_ANY_VEHICLE(playerPed, false)) {
+					Vehicle currentVehicle = PED::GET_VEHICLE_PED_IS_USING(playerPed);
+					currentSpeed = ENTITY::GET_ENTITY_SPEED(currentVehicle);
+					VEHICLE::DELETE_VEHICLE(&currentVehicle);
+				}
+
+				PED::SET_PED_INTO_VEHICLE(playerPed, newVehicle, -1);
+				VEHICLE::SET_VEHICLE_FORWARD_SPEED(newVehicle, currentSpeed);
+				STREAMING::SET_MODEL_AS_NO_LONGER_NEEDED(menu.vehicleToSpawn);
+				menu.vehicleToSpawn = 0;
+			}
+		}
+		else {
+			STREAMING::REQUEST_MODEL(menu.vehicleToSpawn);
+		}
+	}
+}
+
+void renderVehList(const char* title, const VehInfo* list, int count) {
+	menu.banner((char*)title);
+	for (int i = 0; i < count; i++) {
+		menu.option((char*)list[i].name).vehicleSpawn(GAMEPLAY::GET_HASH_KEY((char*)list[i].model));
+	}
+}
+
+void subSuper() { renderVehList("Super", vehSuper, sizeof(vehSuper) / sizeof(VehInfo)); }
+void subSports() { renderVehList("Sports", vehSports, sizeof(vehSports) / sizeof(VehInfo)); }
+void subClassics() { renderVehList("Sports Classics", vehClassics, sizeof(vehClassics) / sizeof(VehInfo)); }
+void subMuscle() { renderVehList("Muscle", vehMuscle, sizeof(vehMuscle) / sizeof(VehInfo)); }
+void subBikes() { renderVehList("Motorcycles", vehMotorcycles, sizeof(vehMotorcycles) / sizeof(VehInfo)); }
+void subOffRoad() { renderVehList("Off-Road", vehOffRoad, sizeof(vehOffRoad) / sizeof(VehInfo)); }
+void subAir() { renderVehList("Planes & Helis", vehPlanesHelis, sizeof(vehPlanesHelis) / sizeof(VehInfo)); }
+void subMilitary() { renderVehList("Military & Emergency", vehMilitaryEmergency, sizeof(vehMilitaryEmergency) / sizeof(VehInfo)); }
+void subOther() { renderVehList("SUVs, Sedans & Compacts", vehSUVsSedansCompacts, sizeof(vehSUVsSedansCompacts) / sizeof(VehInfo)); }
+
+void vehicleSpawner() {
+	menu.banner("Vehicle Spawner");
+	menu.option("Super").submenu(subSuper);
+	menu.option("Sports").submenu(subSports);
+	menu.option("Sports Classics").submenu(subClassics);
+	menu.option("Muscle").submenu(subMuscle);
+	menu.option("Motorcycles").submenu(subBikes);
+	menu.option("Off-Road").submenu(subOffRoad);
+	menu.option("Planes & Helis").submenu(subAir);
+	menu.option("Military & Emergency").submenu(subMilitary);
+	menu.option("SUVs, Sedans & Compacts").submenu(subOther);
+	menu.option("Custom (Digitar Nome)").keyboard(vehSpawnKeyboardHandler, 20);
+}
+
+void bannerSettings() {
+	menu.banner("Banner Settings");
+	menu.option("Color").editColor(&menu.bannerColor, true);
+	menu.option("Indicator Color").editColor(&menu.indicatorColor, true);
+	menu.option("Text Color").editColor(&menu.bannerTextColor, true);
+	menu.option("Text Font").scroller(&menu.titleFont);
+}
+void optionSettings() {
+	menu.banner("Option Settings");
+	menu.option("Background Color").editColor(&menu.bodyColor, true);
+	menu.option("Scroller Color").editColor(&menu.scrollerColor, true);
+	menu.option("Text Active Color").editColor(&menu.optionsActiveColor, true);
+	menu.option("Text Inactive Color").editColor(&menu.optionsInactiveColor, true);
+	menu.option("Text Font").scroller(&menu.optionsFont);
+	menu.option("Max Options").scroller(&menu.maxOptions, 1, 30, false, false);
+}
+void instructionSettings() {
+	menu.banner("Instruction Settings");
+	menu.option("Show").toggle(&menu.instructions);
+	menu.option("Color").editColor(&menu.instructionsColor, true);
+}
+void menuSettings() {
+	menu.banner("Menu Settings");
+	menu.option("Banner Settings").submenu(bannerSettings);
+	menu.option("Option Settings").submenu(optionSettings);
+	menu.option("Instruction Settings").submenu(instructionSettings);
+	menu.option("Sounds").toggle(&menu.sounds);
+}
+
+void mainMenu() {
+	menu.banner("GTA V 1.57 Menu");
+	menu.option("Self Options & Rank").submenu(selfOptions);
+	menu.option("Online Players (Money / RP Drop)").submenu(onlinePlayersMenu);
+	menu.option("Vehicle Spawner (Todos)").submenu(vehicleSpawner);
+	menu.option("Vehicle Mods (LSC / RGB / F1)").submenu(vehicleModsMenu);
+	menu.option("Settings").submenu(menuSettings);
+}
+
+extern "C" void _main(void) {
+	if (!init) {
+		resolveLibs();
+		menu = Menu(mainMenu);
+		init = true;
+	}
+
+	int newFrameCount = GAMEPLAY::GET_FRAME_COUNT();
+	if (newFrameCount > frameCount) {
+		frameCount = newFrameCount;
+
+		menu.monitorButtons();
+
+		selfLoops();
+		onlineLoops();
+		vehSpawnHandler();
+
+		if (menu.open) {
+			menu.run();
+		}
+	}
+}
+
+void* initThread(void* arg) {
+	sceKernelSleep(10);
+
+	OrbisNotificationRequest req;
+	memset(&req, 0, sizeof(req));
+	req.type = OrbisNotificationRequestType::NotificationRequest;
+	req.useIconImageUri = 1;
+	req.targetId = -1;
+	strcpy(req.iconUri, "cxml://psnotification/tex_icon_system");
+
+	if (initInvoker157()) {
+		strncpy(req.message, "GTA V 1.57 Menu Ativado! Pressione R1 + X", sizeof(req.message) - 1);
+	}
+	else {
+		strncpy(req.message, "Plugin carregado! Ajustando hook 1.57...", sizeof(req.message) - 1);
+	}
+	sceKernelSendNotificationRequest(0, &req, sizeof(req), 0);
+
+	return nullptr;
+}
+
+extern "C" int module_start(size_t argc, const void *args) {
+	OrbisPthread thread;
+	scePthreadCreate(&thread, NULL, initThread, NULL, "GTAV_Init_Thread");
+	return 0;
+}
+
+extern "C" int module_stop(size_t argc, const void *args) {
+	return 0;
+}
