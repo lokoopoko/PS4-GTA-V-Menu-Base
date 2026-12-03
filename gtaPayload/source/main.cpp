@@ -490,8 +490,8 @@ extern "C" int module_stop(size_t argc, const void* args) {
 	return 0;
 }
 extern "C" {
-	__attribute__((visibility("default"))) const char g_pluginName[] = "GTA V 1.57 Menu";
-	__attribute__((visibility("default"))) const char g_pluginDesc[] = "Mod Menu Completo 1.57 (R1 + X)";
-	__attribute__((visibility("default"))) const char g_pluginAuth[] = "lokoopoko";
+	extern __attribute__((visibility("default"))) const char g_pluginName[] = "GTA V 1.57 Menu";
+	extern __attribute__((visibility("default"))) const char g_pluginDesc[] = "Mod Menu Completo 1.57 (R1 + X)";
+	extern __attribute__((visibility("default"))) const char g_pluginAuth[] = "lokoopoko";
 	__attribute__((visibility("default"))) uint32_t g_pluginVersion = 0x00000100;
 }
