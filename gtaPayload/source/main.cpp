@@ -1,4 +1,5 @@
 #include <Common.h>
+#include <Utilities.h>
 #include "natives.h"
 #include "menu.h"
 #include "lib.h"
@@ -456,18 +457,22 @@ extern "C" void _main(void) {
 void* initThread(void* arg) {
 	sceKernelSleep(8);
 
-		if (initInvoker157()) {
-		Notify("cxml://psnotification/tex_icon_system", "GTA V 1.57 Menu Ativado!\nPressione R1 + X");
+	if (initInvoker157()) {
+		sceSysUtilSendSystemNotificationWithText(222, "GTA V 1.57 Menu Ativado! Pressione R1 + X");
 	}
 	else {
-		Notify("cxml://psnotification/tex_icon_system", "Plugin Carregado!\nAjustando Hook 1.57...");
+		sceSysUtilSendSystemNotificationWithText(222, "Plugin Carregado! Ajustando Hook 1.57...");
 	}
 
 	return nullptr;
 }
 
-int main(void) {
+extern "C" s32 attr_module_hidden module_start(s64 argc, const void *args) {
 	OrbisPthread thread;
 	scePthreadCreate(&thread, NULL, initThread, NULL, "GTAV_Init_Thread");
+	return 0;
+}
+
+extern "C" s32 attr_module_hidden module_stop(s64 argc, const void *args) {
 	return 0;
 }
