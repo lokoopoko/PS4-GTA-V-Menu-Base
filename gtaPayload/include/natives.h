@@ -7,7 +7,8 @@ namespace PLAYER
 	static Player PLAYER_ID() { return invoke<Player>(0x4F8644AF03D0E0D6); }
 	static Ped PLAYER_PED_ID() { return invoke<Ped>(0xD80958FC74E988A6); }
 	static Ped GET_PLAYER_PED(Player playerid) { return invoke<Ped>(0x43A66C31C68491C0, playerid); }
-	static void SET_PLAYER_INVINCIBLE(Player player, BOOL toggle) { invoke<Void>(0x239528EACDC3E7DE, player, toggle); }
+	static char* GET_PLAYER_NAME(Player player) { return invoke<char*>(0x6D0DE6A7B5DA71F8, player); }
+static void SET_PLAYER_INVINCIBLE(Player player, BOOL toggle) { invoke<Void>(0x239528EACDC3E7DE, player, toggle); }
 	static BOOL GET_PLAYER_INVINCIBLE(Player player) { return invoke<BOOL>(0xB721981B2B939E07, player); }
 	static void SET_RUN_SPRINT_MULTIPLIER_FOR_PLAYER(Player player, float multiplier) { invoke<Void>(0x6DB47AA77FD94E09, player, multiplier); }
 	static void CLEAR_PLAYER_WANTED_LEVEL(Player player) { invoke<Void>(0xB302540597885499, player); }
