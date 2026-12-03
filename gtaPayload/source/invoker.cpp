@@ -120,12 +120,13 @@ bool initInvoker157() {
 	const char* tickMask = "xxxxxxxxxxxxxxxxxxxxxx??";
 	uintptr_t tickAddr = findPatternSafe(textBase, textSize, tickPat, tickMask);
 
-		if (tickAddr) {
+			if (tickAddr) {
 		printf("[GTAV-157] Aplicando Detour em: 0x%lx\n", tickAddr);
-		Detour_Construct(&tickDetour);
-		origScriptTick = (void(*)(void*, void*))Detour_Hook(&tickDetour, tickAddr, (void*)hookScriptTick);
+		Detour_Construct(&tickDetour, DetourMode_x64);
+		origScriptTick = (void(*)(void*, void*))Detour_DetourFunction(&tickDetour, tickAddr, (void*)hookScriptTick);
 		return true;
 	}
+
 
 
 	printf("[GTAV-157] TickHook NAO encontrado!\n");
