@@ -453,7 +453,6 @@ extern "C" void _main(void) {
 		}
 	}
 }
-
 void* initThread(void* arg) {
 	sceKernelSleep(8);
 
