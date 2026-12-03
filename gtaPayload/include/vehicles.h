@@ -117,9 +117,10 @@ static const VehInfo vehPlanesHelis[] = {
 	{"SuperVolito", "supervolito"}, {"SuperVolito Carbon", "supervolito2"}, {"Swift", "swift"},
 	{"Swift Deluxe", "swift2"}, {"Titan", "titan"}, {"Tula", "tula"}, {"Ultralight", "microlight"},
 	{"Valkyrie", "valkyrie"}, {"Velum", "velum2"}, {"Vestra", "vestra"}, {"Volatol", "volatol"},
-	{"P-996 LAZER", "lazer"}
-};
+	{"P-996 LAZER", "lazer"};
 
+	{"Prison Bus", "pbus"}, {"Party Bus", "pbus2"}, {"Kosatka (Submarino)", "kosatka"};
+	{"Police Riot", "riot"}, {"RCV", "riot2"}, {"Sheriff Cruiser", "sheriff"}, {"Sheriff SUV", "sheriff2"},
 	{"Prison Bus", "pbus"}, {"Party Bus", "pbus2"}, {"Kosatka (Submarino)", "kosatka"}
 };
 
