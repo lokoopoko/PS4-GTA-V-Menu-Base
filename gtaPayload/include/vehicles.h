@@ -120,5 +120,28 @@ static const VehInfo vehPlanesHelis[] = {
 	{"P-996 LAZER", "lazer"}
 };
 
-static const VehInfo vehMilitaryEmergency[] = {
-	{"APC", "apc"}, {"Barracks", "barracks"}, {"Barrage", "barrage"}, {"Chernobog", "chernobog"},
+	{"Prison Bus", "pbus"}, {"Party Bus", "pbus2"}, {"Kosatka (Submarino)", "kosatka"}
+};
+
+static const VehInfo vehSUVsSedansCompacts[] = {
+	{"Asbo", "asbo"}, {"Asea", "asea"}, {"Asterope", "asterope"}, {"Baller", "baller"},
+	{"Baller LE", "baller3"}, {"Baller LE LWB Armored", "baller6"}, {"BeeJay XL", "bjxl"}, {"Blista", "blista"},
+	{"Blista Kanjo", "kanjo"}, {"Brioso R/A", "brioso"}, {"Brioso 300", "brioso2"}, {"Cavalcade", "cavalcade2"},
+	{"Club", "club"}, {"Cognoscenti", "cognoscenti"}, {"Cognoscenti 55 Armored", "cog552"}, {"Contender", "contender"},
+	{"Dilettante", "dilettante"}, {"Dubsta", "dubsta2"}, {"Emperor", "emperor"}, {"Exemplar", "exemplar"},
+	{"F620", "f620"}, {"Felon", "felon"}, {"Felon GT", "felon2"}, {"FQ 2", "fq2"},
+	{"Fugitive", "fugitive"}, {"Glendale", "glendale"}, {"Glendale Custom", "glendale2"}, {"Granger", "granger"},
+	{"Gresley", "gresley"}, {"Habanero", "habanero"}, {"Huntley S", "huntley"}, {"Ingot", "ingot"},
+	{"Intruder", "intruder"}, {"Issi", "issi2"}, {"Issi Classic", "issi3"}, {"Jackal", "jackal"},
+	{"Landstalker", "landstalker"}, {"Landstalker XL", "landstalker2"}, {"Novak", "novak"}, {"Oracle", "oracle2"},
+	{"Panto", "panto"}, {"Patriot", "patriot"}, {"Patriot Stretch", "patriot2"}, {"Prairie", "prairie"},
+	{"Premier", "premier"}, {"Primo", "primo"}, {"Primo Custom", "primo2"}, {"Radius", "radi"},
+	{"Rebla GTS", "rebla"}, {"Regina", "regina"}, {"Rhapsody", "rhapsody"}, {"Rocoto", "rocoto"},
+	{"Romero Hearse", "romero"}, {"Schafter", "schafter2"}, {"Schafter LWB Armored", "schafter6"},
+	{"Seminole", "seminole"}, {"Seminole Frontier", "seminole2"}, {"Sentinel", "sentinel2"}, {"Serrano", "serrano"},
+	{"Stafford", "stafford"}, {"Stanier", "stanier"}, {"Stratum", "stratum"}, {"Stretch", "stretch"},
+	{"Super Diamond", "superd"}, {"Surge", "surge"}, {"Tailgater", "tailgater"}, {"Toros", "toros"},
+	{"Warrener", "warrener"}, {"Washington", "washington"}, {"Weevil", "weevil"}, {"Windsor", "windsor"},
+	{"Windsor Drop", "windsor2"}, {"XLS", "xls"}, {"XLS Armored", "xls2"}, {"Zion", "zion"}
+};
+
