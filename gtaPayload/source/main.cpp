@@ -192,7 +192,7 @@ void dropAmountKeyboardHandler(char* text) {
 
 void selectedPlayerMenu() {
 	char* pName = PLAYER::GET_PLAYER_NAME(selectedPlayer);
-	menu.banner(pName ? pName : "Player");
+	menu.banner(pName ? pName : (char*)"Player");
 	menu.option("Dropar Dinheiro (Unico)").call(dropCashOnce, selectedPlayer, dropAmount);
 	menu.option("Loop Money Drop (Continuo)").toggle(&moneyDropLoop[selectedPlayer]);
 	menu.option("Valor por Saco ($)").scroller(&dropAmount, 2500, 100000, true, true);
@@ -206,7 +206,7 @@ void onlinePlayersMenu() {
 	for (int i = 0; i < 32; i++) {
 		if (NETWORK::NETWORK_IS_PLAYER_ACTIVE(i)) {
 			char* name = PLAYER::GET_PLAYER_NAME(i);
-			menu.option(name ? name : "Player");
+			menu.option(name ? name : (char*)"Player");
 			if (menu.pressed()) {
 				selectedPlayer = i;
 				menu.changeSubmenu(selectedPlayerMenu);
