@@ -456,11 +456,11 @@ extern "C" void _main(void) {
 void* initThread(void* arg) {
 	sceKernelSleep(8);
 
-	if (initInvoker157()) {
-		Notify(TEX_ICON_SYSTEM, "GTA V 1.57 Menu Ativado!\nPressione R1 + X");
+		if (initInvoker157()) {
+		Notify("cxml://psnotification/tex_icon_system", "GTA V 1.57 Menu Ativado!\nPressione R1 + X");
 	}
 	else {
-		Notify(TEX_ICON_SYSTEM, "Plugin Carregado!\nAjustando Hook 1.57...");
+		Notify("cxml://psnotification/tex_icon_system", "Plugin Carregado!\nAjustando Hook 1.57...");
 	}
 
 	return nullptr;
