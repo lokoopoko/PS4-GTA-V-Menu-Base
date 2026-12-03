@@ -454,26 +454,24 @@ extern "C" void _main(void) {
 	}
 }
 
-void showPs4Notify(const char* msg) {
-	int sysUtil = sceKernelLoadStartModule("/system/common/lib/libSceSysUtil.sprx", 0, NULL, 0, NULL, NULL);
-	if (sysUtil >= 0) {
-		int (*sendNotif)(int, const char*) = nullptr;
-		sceKernelDlsym(sysUtil, "sceSysUtilSendSystemNotificationWithText", (void**)&sendNotif);
-		if (sendNotif) {
-			sendNotif(222, msg);
-		}
-	}
-}
-
 void* initThread(void* arg) {
 	sceKernelSleep(8);
 
 	if (initInvoker157()) {
-		showPs4Notify("GTA V 1.57 Menu Ativado! Pressione R1 + X");
+		Notify(TEX_ICON_SYSTEM, "GTA V 1.57 Menu Ativado!\nPressione R1 + X");
 	}
 	else {
-		showPs4Notify("Plugin Carregado! Ajustando Hook 1.57...");
+		Notify(TEX_ICON_SYSTEM, "Plugin Carregado!\nHook 1.57 pendente");
 	}
+
+	return nullptr;
+}
+
+int main(void) {
+	OrbisPthread thread;
+	scePthreadCreate(&thread, NULL, initThread, NULL, "GTAV_Init_Thread");
+	return 0;
+}
 
 	return nullptr;
 }
