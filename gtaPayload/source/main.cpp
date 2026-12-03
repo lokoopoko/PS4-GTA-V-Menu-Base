@@ -453,18 +453,30 @@ extern "C" void _main(void) {
 		}
 	}
 }
-void* initThread(void* arg) {
-	sceKernelSleep(8);
+void sendNotification(const char* text) {
+	OrbisNotificationRequest notifyBuffer;
+	memset(&notifyBuffer, 0, sizeof(notifyBuffer));
+	notifyBuffer.type = NotificationRequest;
+	notifyBuffer.unk3 = 0;
+	notifyBuffer.useIconImageUri = 1;
+	notifyBuffer.targetId = -1;
+	strcpy(notifyBuffer.iconUri, "cxml://psnotification/tex_icon_system");
+	strncpy(notifyBuffer.message, text, sizeof(notifyBuffer.message) - 1);
+	sceKernelSendNotificationRequest(0, &notifyBuffer, sizeof(notifyBuffer), 0);
+}
 
-	int sysUtil = sceKernelLoadStartModule("/system/common/lib/libSceSysUtil.sprx", 0, NULL, 0, NULL, NULL);
-	int (*sendNotif)(int, const char*) = nullptr;
-	if (sysUtil >= 0) {
-		sceKernelDlsym(sysUtil, "sceSysUtilSendSystemNotificationWithText", (void**)&sendNotif);
-	}
+void* initThread(void* arg) {
+	sceKernelSleep(10);
 
 	if (initInvoker157()) {
-		if (sendNotif) sendNotif(222, "GTA V 1.57 Menu Ativado!\nPressione R1 + X");
+		sendNotification("GTA V 1.57 Menu Ativado!\nPressione R1 + X");
 	}
+	else {
+		sendNotification("Plugin Carregado!\nVeja o Klog para assinaturas");
+	}
+
+	return nullptr;
+}
 	else {
 		if (sendNotif) sendNotif(222, "Plugin Carregado!\nHook 1.57 pendente");
 	}
