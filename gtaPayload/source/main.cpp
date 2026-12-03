@@ -1,3 +1,4 @@
+#include <Common.h>
 #include "natives.h"
 #include "menu.h"
 #include "lib.h"
@@ -453,32 +454,20 @@ extern "C" void _main(void) {
 }
 
 void* initThread(void* arg) {
-	sceKernelSleep(10);
-
-	OrbisNotificationRequest req;
-	memset(&req, 0, sizeof(req));
-	req.type = OrbisNotificationRequestType::NotificationRequest;
-	req.useIconImageUri = 1;
-	req.targetId = -1;
-	strcpy(req.iconUri, "cxml://psnotification/tex_icon_system");
+	sceKernelSleep(8);
 
 	if (initInvoker157()) {
-		strncpy(req.message, "GTA V 1.57 Menu Ativado! Pressione R1 + X", sizeof(req.message) - 1);
+		Notify(TEX_ICON_SYSTEM, "GTA V 1.57 Menu Ativado!\nPressione R1 + X");
 	}
 	else {
-		strncpy(req.message, "Plugin carregado! Ajustando hook 1.57...", sizeof(req.message) - 1);
+		Notify(TEX_ICON_SYSTEM, "Plugin Carregado!\nAjustando Hook 1.57...");
 	}
-	sceKernelSendNotificationRequest(0, &req, sizeof(req), 0);
 
 	return nullptr;
 }
 
-extern "C" int module_start(size_t argc, const void *args) {
+int main(void) {
 	OrbisPthread thread;
 	scePthreadCreate(&thread, NULL, initThread, NULL, "GTAV_Init_Thread");
-	return 0;
-}
-
-extern "C" int module_stop(size_t argc, const void *args) {
 	return 0;
 }
