@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <orbis/libkernel.h>
+#include <Detour.h>
 
 struct NativeReg157 {
 	NativeReg157* nextRegistration;
@@ -71,6 +72,18 @@ uintptr_t findPatternSafe(uintptr_t start, size_t length, const uint8_t* pattern
 	return 0;
 }
 
+extern "C" void _main(void);
+
+Detour tickDetour;
+void (*origScriptTick)(void* a1, void* a2) = nullptr;
+
+void hookScriptTick(void* a1, void* a2) {
+	if (origScriptTick) {
+		origScriptTick(a1, a2);
+	}
+	_main();
+}
+
 bool initInvoker157() {
 	OrbisKernelModuleInfo modInfo;
 	memset(&modInfo, 0, sizeof(modInfo));
@@ -86,7 +99,7 @@ bool initInvoker157() {
 
 	if (!textBase || textSize < 0x100000) return false;
 
-	// 1. Assinatura da Native Registration Table (GTA V 1.57 PS4)
+	// 1. Native Registration Table (GTA V PS4 1.57)
 	const uint8_t regPat[] = { 0x48, 0x8D, 0x0D, 0x00, 0x00, 0x00, 0x00, 0x48, 0x8B, 0x14, 0xC1, 0x48, 0x85, 0xD2 };
 	const char* regMask = "xxx????xxxxxxx";
 	uintptr_t regAddr = findPatternSafe(textBase, textSize, regPat, regMask);
@@ -94,25 +107,25 @@ bool initInvoker157() {
 	if (regAddr) {
 		int32_t relOffset = *(int32_t*)(regAddr + 3);
 		registrationTable157 = (NativeReg157**)(regAddr + 7 + relOffset);
-		printf("[GTAV-157] NativeTable encontrada em: 0x%lx\n", (uintptr_t)registrationTable157);
+		printf("[GTAV-157] NativeTable: 0x%lx\n", (uintptr_t)registrationTable157);
 	}
 	else {
-		printf("[GTAV-157] NativeTable nao encontrada.\n");
+		printf("[GTAV-157] NativeTable NAO encontrada!\n");
 		return false;
 	}
 
-	// 2. Assinatura do Loop Principal (Script Tick 1.57)
-	const uint8_t tickPat[] = { 0x8B, 0x05, 0x00, 0x00, 0x00, 0x00, 0x89, 0x03, 0xC3 };
-	const char* tickMask = "xx????xxx";
+	// 2. Hook no Script Thread Tick (DOES_CAM_EXIST / Script VM Tick 1.57)
+	// Assinatura padrao da funcao de tick de scripts do RAGE Engine PS4
+	const uint8_t tickPat[] = { 0x55, 0x48, 0x89, 0xE5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x53, 0x48, 0x83, 0xEC, 0x28, 0x48, 0x89, 0xFB, 0x80, 0x7F, 0x00, 0x00 };
+	const char* tickMask = "xxxxxxxxxxxxxxxxxxxxxx??";
 	uintptr_t tickAddr = findPatternSafe(textBase, textSize, tickPat, tickMask);
 
 	if (tickAddr) {
-		printf("[GTAV-157] TickHook encontrado em: 0x%lx\n", tickAddr);
-	}
-	else {
-		printf("[GTAV-157] TickHook nao encontrado.\n");
-		return false;
+		printf("[GTAV-157] Aplicando Detour em: 0x%lx\n", tickAddr);
+		origScriptTick = (void(*)(void*, void*))tickDetour.Hook(tickAddr, (void*)hookScriptTick);
+		return true;
 	}
 
-	return true;
+	printf("[GTAV-157] TickHook NAO encontrado!\n");
+	return false;
 }
