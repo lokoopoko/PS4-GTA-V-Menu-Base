@@ -477,12 +477,6 @@ void* initThread(void* arg) {
 
 	return nullptr;
 }
-	else {
-		if (sendNotif) sendNotif(222, "Plugin Carregado!\nHook 1.57 pendente");
-	}
-
-	return nullptr;
-}
 
 extern "C" __attribute__((visibility("default"))) int plugin_load(int argc, const char* argv[]) {
 	OrbisPthread thread;
